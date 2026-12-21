@@ -28,6 +28,7 @@
         <tr><td>Your Discord user ID</td><td>To know which progress is yours, across every server you play in.</td></tr>
         <tr><td>The server's ID and, when its town is founded, the server's name</td><td>Each server is one town, named after the server until an admin renames it.</td></tr>
         <tr><td>Your progress in each town: wallet, job, home, rent dates, shifts (when they start and end, the choices you made and the pay), donations and Builder shifts on buildings</td><td>This is the game.</td></tr>
+        <tr><td>Building votes in each town: the buildings you propose (which building, on which plot, and when), and which proposal you vote for while the vote is open</td><td>So a town chooses its next building together, and each resident votes once.</td></tr>
         <tr><td>Every transfer of Dawn Credits, with the time and the accounts it moved between</td><td>So that money is never lost or counted twice, and every balance can be checked.</td></tr>
         <tr><td>For each action: its Discord interaction ID, your user ID, the server's ID and the time</td><td>So a double click or a retry never pays or charges twice.</td></tr>
         <tr><td>Short notes for your next visit, such as "rent paid", and timers for rent and shift endings</td><td>To tell you what happened while you were away, and to run the game's clock.</td></tr>
@@ -50,8 +51,8 @@
 
     <h2>Who can see it</h2>
     <ul>
-      <li><strong>Other players</strong> see what the game shows them: your name on shared cards, and your donations and Builder shifts among a town's top contributors. Your own cards, such as your wallet and Work screen, are private to you.</li>
-      <li><strong>We</strong> can see the database, to run the game and fix problems.</li>
+      <li><strong>Other players</strong> see what the game shows them: your name on shared cards, your donations and Builder shifts among a town's top contributors, and the buildings you propose in a vote, on the vote card and in the town's news channel. They see how many votes each proposal has, but not who voted for it. Your own cards, such as your wallet and Work screen, are private to you.</li>
+      <li><strong>We</strong> can see the database, to run the game and fix problems. So can the Mayor of Dawn, the bot that helps run the Bills at Dawn Discord server, which can read it but not change it.</li>
       <li>Reports, with their screenshots and the messages they report, go only to the developer. A server's managers don't see them or who sent them.</li>
       <li><strong>Discord</strong> carries every message between you and the bot, under <a href="https://discord.com/privacy">Discord's Privacy Policy</a>.</li>
     </ul>
@@ -63,13 +64,14 @@
       <li>The bot's error log can include Discord IDs, and is kept until it reaches 30 MB, when the oldest lines are dropped.</li>
       <li>Your progress is kept while the game runs, or until you delete it. Removing the bot from a server keeps that server's town, so it's still there if the bot is added again, unless an admin asks us to delete it.</li>
       <li>A report, with its screenshots, the message it reports and the records it carries, is deleted 90 days after it reaches the developer; one that hasn't reached them yet is kept until it does. A message someone starts to report but never sends is deleted a day later.</li>
+      <li>Who voted for which building is kept only while the vote is open. When it closes, only each proposal's number of votes stays. The buildings proposed in a vote stay with the town's votes.</li>
       <li>The record of each moderation action is deleted a year after the action.</li>
       <li>A removal from a town is kept until a server manager lets the player back in, which deletes it.</li>
     </ul>
 
     <h2>See or delete your data</h2>
     <p>Use <code>/dawn-data export</code> to get a file of everything the bot stores about you, sent only to you. Use <code>/dawn-data delete</code> to delete it; the bot asks first. Both work in any server with the bot and in your DMs with it.</p>
-    <p>Deleting removes your progress in every town at once: your wallets and bank, home, shifts, career ranks and your name on the buildings you helped build. The credits you held leave the game, buildings keep what you gave them, and rent you already paid stays with the town. Your past transfers of Dawn Credits stay in the money records so each town's totals still add up, but your Discord ID in them is replaced by a random code that isn't linked to you. Reports you sent, with what you wrote and your screenshots, moderation you did as a server manager, and limited roles you got in the Bills at Dawn server, such as First Resident, stay without your ID, so the role's spot stays taken.</p>
+    <p>Deleting removes your progress in every town at once: your wallets and bank, home, shifts, career ranks, your votes in votes still open, and your name on the buildings you helped build. Buildings you proposed in a vote stay, shown as proposed by "a former resident". The credits you held leave the game, buildings keep what you gave them, and rent you already paid stays with the town. Your past transfers of Dawn Credits stay in the money records so each town's totals still add up, but your Discord ID in them is replaced by a random code that isn't linked to you. Reports you sent, with what you wrote and your screenshots, moderation you did as a server manager, and limited roles you got in the Bills at Dawn server, such as First Resident, stay without your ID, so the role's spot stays taken.</p>
     <p>Reports other players made about you, and a server manager's removal of you from a town, are kept for the periods above, so deleting your data doesn't undo moderation. Posts the bot already made in a town's news channel that name you stay in that channel; a server admin can delete them.</p>
     <p>The nightly copies still hold your data until they expire, at most 90 days after you delete it.</p>
     <p>If you can't use the commands, ask us (see <a href="#contact">Contact</a>) with your Discord user ID and we will do it within 30 days. A server admin can ask the same for their server's town.</p>
