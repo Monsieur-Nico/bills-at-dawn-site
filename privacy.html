@@ -21,7 +21,7 @@
     <p>Bills at Dawn is a game played through a Discord bot, run by <a href="https://github.com/Monsieur-Nico">Monsieur-Nico</a> ("we"). This page says what the bot stores about you, why, and how to have it deleted. The short version: it keeps your Discord ID and your progress in the game, and nothing it doesn't need to run the game.</p>
 
     <h2>What the bot stores</h2>
-    <p>The bot only learns what Discord sends it when someone uses <code>/dawn</code>, <code>/dawn-admin</code>, <code>/dawn-data</code>, <code>/dawn-report</code> or the buttons and menus on its cards.</p>
+    <p>The bot only learns what Discord sends it when someone uses <code>/dawn</code>, <code>/dawn-admin</code>, <code>/dawn-data</code>, <code>/dawn-report</code>, the <strong>Report to Bills at Dawn</strong> and <strong>Report player</strong> menu commands, or the buttons, menus and forms on its cards.</p>
     <table>
       <thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead>
       <tbody>
@@ -31,7 +31,8 @@
         <tr><td>Every transfer of Dawn Credits, with the time and the accounts it moved between</td><td>So that money is never lost or counted twice, and every balance can be checked.</td></tr>
         <tr><td>For each action: its Discord interaction ID, your user ID, the server's ID and the time</td><td>So a double click or a retry never pays or charges twice.</td></tr>
         <tr><td>Short notes for your next visit, such as "rent paid", and timers for rent and shift endings</td><td>To tell you what happened while you were away, and to run the game's clock.</td></tr>
-        <tr><td>Reports you send with <code>/dawn-report</code>: the server's ID, the town's name at the time, the player you reported, the reason and anything you write</td><td>So the developer can look into them. They go to a private channel only the developer reads.</td></tr>
+        <tr><td>Reports you send with <code>/dawn-report</code> or a report menu command: the server's ID, the town's name at the time, the player you reported, the reason, what you write about what happened, and your screenshots. A report about a message also keeps that message: its text, author, channel, time and files. A report about cheating also keeps the reported player's shifts and Dawn Credit transfers in that town from the 30 days before it.</td><td>So the developer can look into them. They go to a private channel only the developer reads, with a copy of each screenshot and file.</td></tr>
+<tr><td>Whether the developer dismissed a report you sent, and whether as unfounded</td><td>A player with 3 reports dismissed as unfounded can't send reports for 30 days after the last one.</td></tr>
         <tr><td>Removals from a town: who a server manager removed, which manager, and when</td><td>So a removed player can't move back in until a manager lets them.</td></tr>
         <tr><td>A record of each moderation action (renaming a town, removing or letting back a player): the server, who did it, whom it was about and when</td><td>So every moderation action can be checked.</td></tr>
         <tr><td>Limited roles you got in the Bills at Dawn Discord server, such as First Resident: which role, the server and when</td><td>So a role never goes to more people than it has spots, even after someone leaves.</td></tr>
@@ -41,7 +42,7 @@
 
     <h3>What it doesn't store</h3>
     <ul>
-      <li>Messages. The bot can't read messages in your server or your DMs.</li>
+      <li>Messages, except one that someone reports to the developer from its menu: Discord sends the bot that message's text and files with the report. Otherwise the bot can't read messages in your server or your DMs.</li>
       <li>Your username, nickname or avatar. Cards show them, but they are read from Discord as the card is made and not saved.</li>
       <li>Your email, IP address, location, contacts or payment details. Discord doesn't give them to the bot.</li>
     </ul>
@@ -51,7 +52,7 @@
     <ul>
       <li><strong>Other players</strong> see what the game shows them: your name on shared cards, and your donations and Builder shifts among a town's top contributors. Your own cards, such as your wallet and Work screen, are private to you.</li>
       <li><strong>We</strong> can see the database, to run the game and fix problems.</li>
-      <li>Reports go only to the developer. A server's managers don't see them or who sent them.</li>
+      <li>Reports, with their screenshots and the messages they report, go only to the developer. A server's managers don't see them or who sent them.</li>
       <li><strong>Discord</strong> carries every message between you and the bot, under <a href="https://discord.com/privacy">Discord's Privacy Policy</a>.</li>
     </ul>
 
@@ -61,14 +62,14 @@
       <li>A copy of the database is made every night and kept for 7 days on that server, for 90 days in Cloudflare R2 storage in Western Europe, and for 30 days on a computer we operate.</li>
       <li>The bot's error log can include Discord IDs, and is kept until it reaches 30 MB, when the oldest lines are dropped.</li>
       <li>Your progress is kept while the game runs, or until you delete it. Removing the bot from a server keeps that server's town, so it's still there if the bot is added again, unless an admin asks us to delete it.</li>
-      <li>A report is deleted 90 days after it reaches the developer; one that hasn't reached them yet is kept until it does.</li>
+      <li>A report, with its screenshots, the message it reports and the records it carries, is deleted 90 days after it reaches the developer; one that hasn't reached them yet is kept until it does. A message someone starts to report but never sends is deleted a day later.</li>
       <li>The record of each moderation action is deleted a year after the action.</li>
       <li>A removal from a town is kept until a server manager lets the player back in, which deletes it.</li>
     </ul>
 
     <h2>See or delete your data</h2>
     <p>Use <code>/dawn-data export</code> to get a file of everything the bot stores about you, sent only to you. Use <code>/dawn-data delete</code> to delete it; the bot asks first. Both work in any server with the bot and in your DMs with it.</p>
-    <p>Deleting removes your progress in every town at once: your wallets and bank, home, shifts, career ranks and your name on the buildings you helped build. The credits you held leave the game, buildings keep what you gave them, and rent you already paid stays with the town. Your past transfers of Dawn Credits stay in the money records so each town's totals still add up, but your Discord ID in them is replaced by a random code that isn't linked to you. Reports you sent, moderation you did as a server manager, and limited roles you got in the Bills at Dawn server, such as First Resident, stay without your ID, so the role's spot stays taken.</p>
+    <p>Deleting removes your progress in every town at once: your wallets and bank, home, shifts, career ranks and your name on the buildings you helped build. The credits you held leave the game, buildings keep what you gave them, and rent you already paid stays with the town. Your past transfers of Dawn Credits stay in the money records so each town's totals still add up, but your Discord ID in them is replaced by a random code that isn't linked to you. Reports you sent, with what you wrote and your screenshots, moderation you did as a server manager, and limited roles you got in the Bills at Dawn server, such as First Resident, stay without your ID, so the role's spot stays taken.</p>
     <p>Reports other players made about you, and a server manager's removal of you from a town, are kept for the periods above, so deleting your data doesn't undo moderation. Posts the bot already made in a town's news channel that name you stay in that channel; a server admin can delete them.</p>
     <p>The nightly copies still hold your data until they expire, at most 90 days after you delete it.</p>
     <p>If you can't use the commands, ask us (see <a href="#contact">Contact</a>) with your Discord user ID and we will do it within 30 days. A server admin can ask the same for their server's town.</p>
