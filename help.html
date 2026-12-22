@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help: Bills at Dawn</title>
+  <meta name="description" content="How to play Bills at Dawn, a town-building game bot for Discord: its commands, what server admins can set, and where to get help.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site">
+    <a class="home" href="./"><img src="images/icon.png" alt="" width="36" height="36">Bills at Dawn</a>
+    <nav aria-label="Site"><a href="help.html" aria-current="page">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+  <main id="content">
+    <h1>Help</h1>
+
+    <p>Bills at Dawn turns your Discord server into a town. Members move in, work shifts that take real time, pay the rent and build the town up together. This page covers how to start, every command, what server admins can set, and where to ask for help.</p>
+
+    <h2 id="start">Start playing</h2>
+    <ol>
+      <li><strong>Add the bot.</strong> Someone with the Manage Server permission adds it from the <a href="./">home page</a>. It introduces itself and asks an admin to pick a channel for town news.</li>
+      <li><strong>Type <code>/dawn</code>.</strong> The first one in a server founds the town, a village named after the server. Your own first <code>/dawn</code> moves you into the free hostel with a Courier job.</li>
+      <li><strong>Work a shift.</strong> Open <strong>Work</strong> from the town card's <strong>Go to…</strong> menu. Your first Courier run takes a few minutes; later shifts take real hours. Pay lands when the shift ends, and you work one shift at a time across every server.</li>
+      <li><strong>Rent a home.</strong> <strong>Home</strong> rents an apartment, which pays a well-rested bonus on your shifts. Rent is due every week. A tenant who can't pay within a few days moves back to the hostel.</li>
+      <li><strong>Build together.</strong> Pick an empty plot from the menu under the map and propose a building for it. That opens a 48-hour vote, and the proposal with the most votes becomes the town's next building. The treasury puts in what it holds; residents give credits or work Builder shifts from <strong>Help build</strong>. New buildings add homes, jobs and the next tier for the town.</li>
+    </ol>
+    <p>Cards meant for you are private to you, and nobody can spend your credits but you.</p>
+
+    <h2 id="commands">Commands</h2>
+    <table>
+      <thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Who can use it</th></tr></thead>
+      <tbody>
+        <tr><td><code>/dawn</code></td><td>Opens the town card: the map, the plots, and the <strong>Go to…</strong> menu for your profile, <strong>Work</strong> and <strong>Home</strong>.</td><td>Everyone</td></tr>
+        <tr><td><code>/dawn-data export</code></td><td>Sends you a file of everything the bot stores about you.</td><td>Everyone, in servers and DMs</td></tr>
+        <tr><td><code>/dawn-data delete</code></td><td>Deletes everything the bot stores about you, in every server. It asks first.</td><td>Everyone, in servers and DMs</td></tr>
+        <tr><td><code>/dawn-report town</code></td><td>Reports this server's town name to the developer.</td><td>Everyone</td></tr>
+        <tr><td><code>/dawn-report player</code></td><td>Reports a player to the developer.</td><td>Everyone</td></tr>
+        <tr><td><strong>Apps → Report to Bills at Dawn</strong></td><td>Reports a message, from its right-click (or long-press) menu.</td><td>Everyone</td></tr>
+        <tr><td><strong>Apps → Report player</strong></td><td>Reports a member, from their right-click (or long-press) menu.</td><td>Everyone</td></tr>
+        <tr><td><code>/dawn-admin town-name</code></td><td>Renames the town.</td><td>Manage Server</td></tr>
+        <tr><td><code>/dawn-admin news-channel</code></td><td>Picks the channel where the town posts its news.</td><td>Manage Server</td></tr>
+        <tr><td><code>/dawn-admin news-off</code></td><td>Stops the town news.</td><td>Manage Server</td></tr>
+        <tr><td><code>/dawn-admin remove-player</code></td><td>Removes a player from the town and keeps them out. It asks first.</td><td>Manage Server</td></tr>
+        <tr><td><code>/dawn-admin readmit-player</code></td><td>Lets a removed player move back in.</td><td>Manage Server</td></tr>
+      </tbody>
+    </table>
+    <p>Server admins can change who sees each command under <strong>Server Settings → Integrations → Bills at Dawn</strong>.</p>
+
+    <h2 id="admins">For server admins</h2>
+    <ul>
+      <li><strong>Permissions.</strong> The bot asks only for View Channel, Send Messages and Attach Files, which it needs to post town news and its map in the news channel. Everything else answers commands and buttons, which need no permission.</li>
+      <li><strong>Town news.</strong> New residents, construction, new buildings and new tiers post in the channel you pick with <code>/dawn-admin news-channel</code>. The bot posts there at once to check it can, and tells you if a permission is missing.</li>
+      <li><strong>Moderation.</strong> Rename the town, or remove and readmit players, with <code>/dawn-admin</code>. Each change is recorded with who made it and when.</li>
+      <li><strong>Removing the bot</strong> keeps your town for 90 days, so it's still there if you add the bot back in that time. After 90 days the town and everything in it is deleted.</li>
+    </ul>
+
+    <h2 id="reports">Reporting a player or a town</h2>
+    <p>Reports go only to the developer, never to the server's admins, and don't show who sent them. A form asks what happened (20 to 1,000 characters) and takes up to 3 screenshots; harassment and spam need a screenshot or a reported message. You can send 5 reports a day. For a problem inside one server, its admins can act at once with <code>/dawn-admin remove-player</code>.</p>
+
+    <h2 id="data">Your data</h2>
+    <p>The bot stores your Discord ID and your progress, and nothing it doesn't need to run the game. The <a href="privacy.html">Privacy Policy</a> lists it all, says how long it's kept, and explains <code>/dawn-data</code>.</p>
+
+    <h2 id="faq">Common questions</h2>
+    <h3>The bot doesn't post town news</h3>
+    <p>Run <code>/dawn-admin news-channel</code> again: it says which permission is missing in that channel. A server that added the bot a long time ago may need to add it again from the home page, which updates its role.</p>
+    <h3><code>/dawn</code> says it can't found a town here</h3>
+    <p>Towns live in servers. In a DM, or a server where you only added the app to your own account, <code>/dawn</code> links you to add the bot to a server instead.</p>
+    <h3>"This interaction failed"</h3>
+    <p>The bot may be restarting for an update; try again in a minute. If it keeps happening, tell us in our server.</p>
+    <h3>Prices or pay changed</h3>
+    <p>Bills at Dawn is new and still being tuned. Changes are announced in the game and in our server.</p>
+
+    <h2 id="help">Get help</h2>
+    <ul>
+      <li><strong>Questions, bugs and ideas:</strong> <a href="https://discord.gg/q2V7V5RxxD">join the Bills at Dawn server</a>. It has a town to try, help and news.</li>
+      <li><strong>A player or a town breaking the rules:</strong> use the report commands above.</li>
+      <li><strong>Your data:</strong> see the <a href="privacy.html#contact">Privacy Policy's contact section</a>.</li>
+    </ul>
+  </main>
+  <footer class="site">
+    <a href="./">Bills at Dawn</a>
+    <a href="help.html">Help</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <span>Not affiliated with Discord.</span>
+  </footer>
+</body>
+</html>
