@@ -52,7 +52,7 @@ With [Node.js](https://nodejs.org/) installed, from the repository's folder (the
 node --test check/pages.test.mjs
 ```
 
-It checks that every page's link preview tags are all there and agree with the page, that the preview picture exists at the size stated, and that no page has a script, frame or form or loads a file from another host. The same check runs on every pull request.
+It checks that every page's link preview tags are all there and agree with the page, that the preview picture exists at the size stated, and that no page has a script, frame or form or loads a file from another host. It also checks that each game card on the landing page is a link to its own picture, with a name for screen readers and a focus outline. The same check runs on every pull request.
 
 ## Editing the pages
 

@@ -158,3 +158,63 @@ for (const page of htmlFiles) {
 it('loads nothing from another host in style.css', () => {
   assert.deepEqual(loadedByStyle(read('style.css')).filter(anotherHost), []);
 });
+
+// The game cards under "See it in play", each with the link around it and the
+// name that link has for a screen reader.
+function cardsOf(tokens) {
+  const start = tokens.findIndex((token) => token.tag === 'div' && token.attributes.class === 'screens');
+  assert.ok(start >= 0, 'index.html has the .screens block');
+  const cards = [];
+  let depth = 0;
+  let link;
+  for (const token of tokens.slice(start)) {
+    if (token.tag === 'div') depth += token.closing ? -1 : 1;
+    if (depth === 0) break;
+    if (token.tag === 'a') {
+      if (token.closing) link = undefined;
+      else link = { attributes: token.attributes, words: [] };
+    } else if (token.tag === 'img') {
+      cards.push({ src: token.attributes.src, alt: token.attributes.alt, link });
+      link?.words.push(token.attributes.alt ?? '');
+    } else if (token.text) link?.words.push(token.text);
+  }
+  for (const card of cards) {
+    if (!card.link) continue;
+    const name = card.link.attributes['aria-label'] ?? card.link.words.join(' ');
+    card.name = name.replace(/\s+/g, ' ').trim();
+  }
+  return cards;
+}
+
+describe("the landing page's game cards", () => {
+  const cards = cardsOf(parse(read('index.html')));
+
+  it('are three pictures, each a link to that same picture', () => {
+    assert.equal(cards.length, 3);
+    for (const { src, link } of cards) {
+      assert.equal(link?.attributes.href, src, `${src} is inside a link to itself`);
+      assert.ok(existsSync(new URL(src, root)), `${src} exists`);
+    }
+  });
+
+  it('have links named as opening the picture at full size, keeping its description', () => {
+    for (const { src, alt, name = '' } of cards) {
+      assert.match(name, /\bopen\b.*\bfull[ -]size\b/i, `the link around ${src} says it opens it at full size`);
+      assert.ok(alt && name.includes(alt), `the link around ${src} still reads its description`);
+    }
+    assert.equal(new Set(cards.map(({ name }) => name)).size, cards.length, 'each link has its own name');
+  });
+
+  it('have a visible outline when a link has keyboard focus', () => {
+    const rules = [...read('style.css').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    const outlines = rules
+      .filter(([, selectors]) => selectors.split(',').some((selector) => /^(\.screens )?a:focus-visible$/.test(selector.trim())))
+      .flatMap(([, , body]) => [...body.matchAll(/(?:^|;)\s*outline\s*:\s*([^;]+)/g)].map(([, value]) => value.trim()));
+    assert.ok(outlines.length > 0, 'style.css gives the links an outline on :focus-visible');
+    assert.doesNotMatch(outlines.at(-1), /^(none|0)\b|transparent/);
+  });
+
+  it('are blocks, so the outline goes around the whole picture', () => {
+    assert.match(read('style.css'), /\.screens a\s*\{[^}]*display:\s*block/);
+  });
+});
