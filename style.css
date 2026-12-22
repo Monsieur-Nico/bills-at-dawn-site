@@ -63,6 +63,16 @@ li { margin-bottom: 0.4rem; }
 .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 0; }
 .steps strong { display: block; color: var(--gold); margin-bottom: 0.15rem; }
 
+.screens { display: grid; gap: 1.5rem; margin: 0 0 1rem; }
+.screens figure { margin: 0; }
+.screens img { image-rendering: auto; width: 100%; border-radius: 0.75rem; border: 1px solid var(--line); }
+.screens figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.screens strong { display: block; color: var(--gold); font-size: 1.0625rem; }
+@media (min-width: 62rem) {
+  .screens { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; margin-inline: -9rem; }
+  .screens .tall { grid-row: span 2; }
+}
+
 .note { background: var(--card); border-left: 4px solid var(--gold); padding: 0.85rem 1.1rem; border-radius: 0.25rem; }
 
 code { background: var(--plum); padding: 0.1em 0.35em; border-radius: 0.3em; font-size: 0.95em; }
