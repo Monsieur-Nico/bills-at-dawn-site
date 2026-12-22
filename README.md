@@ -30,7 +30,7 @@
 | [`terms.html`](terms.html) | The Terms of Service, which the Discord app's profile links |
 | [`privacy.html`](privacy.html) | The Privacy Policy: what the bot stores, for how long, and how to export or delete it |
 | [`style.css`](style.css) | The one stylesheet every page shares |
-| [`images/`](images) | The icon, the cover and this README's banner |
+| [`images/`](images) | The icon, the cover, the link preview picture and this README's banner |
 
 ## How it's built
 
@@ -47,5 +47,7 @@ then open <http://localhost:8000/>.
 ## Editing the pages
 
 - When the Terms of Service or the Privacy Policy change, update the "Last updated" date at the top of the page.
-- The pictures in `images/` are drawn in code by the game's own repository (`apps/bot/src/ui/brand-art.ts`, written by `pnpm bot:draw-brand`): `icon.png` and `cover.png` are the Discord app's icon and cover, and `readme-banner.png` is the README banner. Never edit them here: copy them again from `apps/bot/assets/brand/` when they change.
+- The pictures in `images/` are drawn in code by the game's own repository (`apps/bot/src/ui/brand-art.ts`, written by `pnpm bot:draw-brand`): `icon.png` and `cover.png` are the Discord app's icon and cover, `readme-banner.png` is the README banner, and `social-preview.png` is the picture a shared link to the site shows. Never edit them here: copy them again from `apps/bot/assets/brand/` when they change.
+- Every page's `<head>` has link preview tags (`og:` and `twitter:card`) and a canonical link, so a link pasted into Discord, Reddit or a chat shows the picture, the title and the description. Their `og:title` and `og:description` repeat the page's `<title>` and description: change both together. Their addresses are full URLs on the GitHub Pages address, because a preview can't follow a relative one: if the site moves, change them on all four pages. If `social-preview.png` changes size, update `og:image:width` and `og:image:height` too.
+- Discord and other apps keep a link's old preview for a while, so a changed picture or title may take time to show.
 - Every picture keeps its alt text, and every page keeps the skip link, the site header and the footer.
