@@ -1,7 +1,51 @@
-# Bills at Dawn site
+<p align="center">
+  <img src="images/readme-banner.png" width="900" alt="Bills at Dawn, in pixel letters over a street at dawn: the hostel, an apartment block, a shop, the town hall, a workshop and two office towers, with a gold coin rising behind them like the sun.">
+</p>
 
-The public pages for Bills at Dawn, a town-building life game played through a Discord bot: a landing page, the Terms of Service and the Privacy Policy. GitHub Pages serves them from `main` at <https://monsieur-nico.github.io/bills-at-dawn-site/>.
+<p align="center">
+  <img src="images/icon.png" width="88" height="88" alt="The Bills at Dawn logo: a gold coin rising behind the hostel and an apartment block.">
+</p>
 
-Plain HTML and one stylesheet, with no build step, no cookies and nothing loaded from other sites. The pictures in `images/` are drawn in code by the game's own repository (`pnpm bot:draw-brand`); copy them here again when they change.
+<h1 align="center">Bills at Dawn: the website</h1>
 
-When the Terms or the Privacy Policy change, update the date at the top of the page.
+<p align="center">
+  The public pages of <strong>Bills at Dawn</strong>, the town-building life game played through a Discord bot.<br>
+  <a href="https://monsieur-nico.github.io/bills-at-dawn-site/"><strong>Visit the site</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://monsieur-nico.github.io/bills-at-dawn-site/help.html">Help</a>
+  &nbsp;·&nbsp;
+  <a href="https://monsieur-nico.github.io/bills-at-dawn-site/terms.html">Terms</a>
+  &nbsp;·&nbsp;
+  <a href="https://monsieur-nico.github.io/bills-at-dawn-site/privacy.html">Privacy</a>
+  &nbsp;·&nbsp;
+  <a href="https://discord.gg/q2V7V5RxxD">Discord server</a>
+</p>
+
+## Pages
+
+| Page | What it is |
+| --- | --- |
+| [`index.html`](index.html) | The landing page: what the game is, how it plays, and the links to add the bot and join the game's own server |
+| [`help.html`](help.html) | Getting started, every command, admin tools, reports, your data, common questions and where to get help |
+| [`terms.html`](terms.html) | The Terms of Service, which the Discord app's profile links |
+| [`privacy.html`](privacy.html) | The Privacy Policy: what the bot stores, for how long, and how to export or delete it |
+| [`style.css`](style.css) | The one stylesheet every page shares |
+| [`images/`](images) | The icon, the cover and this README's banner |
+
+## How it's built
+
+Plain HTML and one stylesheet, with no build step, no cookies and nothing loaded from other sites. GitHub Pages serves `main` as it is at <https://monsieur-nico.github.io/bills-at-dawn-site/> (`.nojekyll` turns off Jekyll), so merging a change publishes it.
+
+To look at a change before merging, open `index.html` in a browser, or serve the folder so the links between pages behave as they do on GitHub Pages:
+
+```sh
+python -m http.server 8000
+```
+
+then open <http://localhost:8000/>.
+
+## Editing the pages
+
+- When the Terms of Service or the Privacy Policy change, update the "Last updated" date at the top of the page.
+- The pictures in `images/` are drawn in code by the game's own repository (`apps/bot/src/ui/brand-art.ts`, written by `pnpm bot:draw-brand`): `icon.png` and `cover.png` are the Discord app's icon and cover, and `readme-banner.png` is the README banner. Never edit them here: copy them again from `apps/bot/assets/brand/` when they change.
+- Every picture keeps its alt text, and every page keeps the skip link, the site header and the footer.
