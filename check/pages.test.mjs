@@ -104,59 +104,141 @@ it('finds the four pages', () => {
   for (const page of PAGES) assert.ok(htmlFiles.includes(page), `${page} exists`);
 });
 
+// What every page must pass, by name. Each takes the page's tags and text.
+const PAGE_CHECKS = {
+  'has every link preview tag once, in <head>': (tokens) => {
+    for (const name of PREVIEW_TAGS) metaContent(tokens, name);
+    canonicalOf(tokens);
+  },
+
+  'gives the same address as og:url and as the canonical link': (tokens) => {
+    assert.equal(metaContent(tokens, 'og:url'), canonicalOf(tokens));
+  },
+
+  "previews the page's own title and description": (tokens) => {
+    assert.equal(metaContent(tokens, 'og:title'), titleOf(tokens));
+    assert.equal(metaContent(tokens, 'og:description'), metaContent(tokens, 'description'));
+  },
+
+  'has a preview picture of the size it states': (tokens) => {
+    const address = metaContent(tokens, 'og:image');
+    assert.ok(address.startsWith(SITE), `og:image starts with ${SITE}`);
+    const file = address.slice(SITE.length);
+    assert.ok(existsSync(new URL(file, root)), `${file} exists`);
+    assert.deepEqual(
+      { width: Number(metaContent(tokens, 'og:image:width')), height: Number(metaContent(tokens, 'og:image:height')) },
+      pngSize(file),
+    );
+  },
+
+  'has no script, frame or form': (tokens) => {
+    for (const { tag, attributes } of openTags(tokens)) {
+      assert.ok(!['script', 'iframe', 'form'].includes(tag), `no <${tag}>`);
+      for (const [key, value] of Object.entries(attributes)) {
+        assert.ok(!key.startsWith('on'), `no ${key} handler on <${tag}>`);
+        assert.ok(!/^\s*javascript:/i.test(value), `no javascript: address on <${tag}>`);
+      }
+    }
+  },
+
+  'loads nothing from another host': (tokens) => {
+    const inTags = openTags(tokens).flatMap((token) => [
+      ...loadedBy(token),
+      ...loadedByStyle(token.attributes.style ?? ''),
+    ]);
+    const inStyleElements = tokens.flatMap((token, index) =>
+      token.tag === 'style' && !token.closing ? loadedByStyle(tokens[index + 1].text ?? '') : []);
+    assert.deepEqual([...inTags, ...inStyleElements].filter(anotherHost), []);
+  },
+};
+
 for (const page of htmlFiles) {
   describe(page, () => {
     const tokens = parse(read(page));
-
-    it('has every link preview tag once, in <head>', () => {
-      for (const name of PREVIEW_TAGS) metaContent(tokens, name);
-      canonicalOf(tokens);
-    });
-
-    it('gives the same address as og:url and as the canonical link', () => {
-      assert.equal(metaContent(tokens, 'og:url'), canonicalOf(tokens));
-    });
-
-    it("previews the page's own title and description", () => {
-      assert.equal(metaContent(tokens, 'og:title'), titleOf(tokens));
-      assert.equal(metaContent(tokens, 'og:description'), metaContent(tokens, 'description'));
-    });
-
-    it('has a preview picture of the size it states', () => {
-      const address = metaContent(tokens, 'og:image');
-      assert.ok(address.startsWith(SITE), `og:image starts with ${SITE}`);
-      const file = address.slice(SITE.length);
-      assert.ok(existsSync(new URL(file, root)), `${file} exists`);
-      assert.deepEqual(
-        { width: Number(metaContent(tokens, 'og:image:width')), height: Number(metaContent(tokens, 'og:image:height')) },
-        pngSize(file),
-      );
-    });
-
-    it('has no script, frame or form', () => {
-      for (const { tag, attributes } of openTags(tokens)) {
-        assert.ok(!['script', 'iframe', 'form'].includes(tag), `no <${tag}>`);
-        for (const [key, value] of Object.entries(attributes)) {
-          assert.ok(!key.startsWith('on'), `no ${key} handler on <${tag}>`);
-          assert.ok(!/^\s*javascript:/i.test(value), `no javascript: address on <${tag}>`);
-        }
-      }
-    });
-
-    it('loads nothing from another host', () => {
-      const inTags = openTags(tokens).flatMap((token) => [
-        ...loadedBy(token),
-        ...loadedByStyle(token.attributes.style ?? ''),
-      ]);
-      const inStyleElements = tokens.flatMap((token, index) =>
-        token.tag === 'style' && !token.closing ? loadedByStyle(tokens[index + 1].text ?? '') : []);
-      assert.deepEqual([...inTags, ...inStyleElements].filter(anotherHost), []);
-    });
+    for (const [name, check] of Object.entries(PAGE_CHECKS)) it(name, () => check(tokens));
   });
 }
 
 it('loads nothing from another host in style.css', () => {
   assert.deepEqual(loadedByStyle(read('style.css')).filter(anotherHost), []);
+});
+
+// Made-up pages, each broken in one way, to show that the checks catch it.
+const PREVIEW = `${SITE}images/social-preview.png`;
+const GOOD_PAGE = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>A page</title>
+  <meta name="description" content="What the page says.">
+  <link rel="canonical" href="${SITE}a.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bills at Dawn">
+  <meta property="og:title" content="A page">
+  <meta property="og:description" content="What the page says.">
+  <meta property="og:url" content="${SITE}a.html">
+  <meta property="og:image" content="${PREVIEW}">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="A picture.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p>Words.</p>
+</body>
+</html>`;
+
+// The names of the checks a page fails.
+const failedBy = (html) => Object.entries(PAGE_CHECKS).filter(([, check]) => {
+  try {
+    check(parse(html));
+    return false;
+  } catch (error) {
+    if (error instanceof assert.AssertionError) return true;
+    throw error;
+  }
+}).map(([name]) => name);
+
+// The page with one piece of it replaced, or removed.
+function broken(from, to = '') {
+  assert.ok(GOOD_PAGE.includes(from), `the fixture page has ${from}`);
+  return GOOD_PAGE.replace(from, () => to);
+}
+
+const lineWith = (text) => GOOD_PAGE.split('\n').find((line) => line.includes(text));
+
+describe('the page checks', () => {
+  it('pass a page with nothing wrong', () => {
+    assert.deepEqual(failedBy(GOOD_PAGE), []);
+  });
+
+  for (const name of [...PREVIEW_TAGS, 'canonical']) {
+    const attribute = name === 'canonical' ? 'rel="canonical"' : `"${name}"`;
+    it(`fail a page without ${name}, with it twice or with it outside <head>`, () => {
+      const line = lineWith(attribute);
+      for (const page of [broken(line), broken(line, `${line}\n${line}`), broken(line).replace('<body>', `<body>\n${line}`)]) {
+        assert.ok(failedBy(page).includes('has every link preview tag once, in <head>'));
+      }
+    });
+  }
+
+  const cases = [
+    ['an og:url unlike the canonical link', `content="${SITE}a.html"`, `content="${SITE}b.html"`, 'gives the same address as og:url and as the canonical link'],
+    ["an og:title unlike the page's", 'content="A page"', 'content="Another"', "previews the page's own title and description"],
+    ["an og:description unlike the page's", 'property="og:description" content="What the page says."', 'property="og:description" content="Else."', "previews the page's own title and description"],
+    ['a preview picture that is missing', PREVIEW, `${SITE}images/none.png`, 'has a preview picture of the size it states'],
+    ['a wrong picture size', 'content="640"', 'content="600"', 'has a preview picture of the size it states'],
+    ['a script', '<p>Words.</p>', '<script src="a.js"></script>', 'has no script, frame or form'],
+    ['a frame', '<p>Words.</p>', '<iframe src="a.html"></iframe>', 'has no script, frame or form'],
+    ['a form', '<p>Words.</p>', '<form></form>', 'has no script, frame or form'],
+    ['a picture from another host', '<p>Words.</p>', '<img src="https://example.com/a.png" alt="">', 'loads nothing from another host'],
+    ['a stylesheet from another host', 'href="style.css"', 'href="//example.com/a.css"', 'loads nothing from another host'],
+  ];
+  for (const [what, from, to, check] of cases) {
+    it(`fail a page with ${what}`, () => {
+      assert.deepEqual(failedBy(broken(from, to)), [check]);
+    });
+  }
 });
 
 // The game cards under "See it in play", each with the link around it and the
