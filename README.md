@@ -25,7 +25,7 @@
 
 | Page | What it is |
 | --- | --- |
-| [`index.html`](index.html) | The landing page: what the game is, how it plays, and the links to add the bot and join the game's own server |
+| [`index.html`](index.html) | The landing page: what the game is, how it plays, and the link to join the game's own server |
 | [`help.html`](help.html) | Getting started, every command, admin tools, reports, your data, common questions and where to get help |
 | [`terms.html`](terms.html) | The Terms of Service, which the Discord app's profile links |
 | [`privacy.html`](privacy.html) | The Privacy Policy: what the bot stores, for how long, and how to export or delete it |
@@ -69,6 +69,21 @@ On Windows, the WebKit part fails: that build does not move keyboard focus to pl
 ```sh
 docker run --rm --ipc=host -v "${PWD}:/site" -w /site mcr.microsoft.com/playwright:v1.66.1-noble sh -c "npm install --prefix . --no-save --no-package-lock playwright@1.66.1 && node check/browsers.mjs"
 ```
+
+## Reopening the bot
+
+The bot can't be added to new servers until the open playtest starts, so the pages send server owners to the game's own server to sign up. When the playtest opens and the bot can be added again:
+
+1. In `index.html`, replace the `<p class="cta">` line with the one it had before:
+
+   ```html
+   <p class="cta"><a class="button" href="https://discord.com/oauth2/authorize?client_id=1583968682533453938&amp;integration_type=0&amp;scope=bot+applications.commands&amp;permissions=35840">Add to server</a> <a class="button quiet" href="https://discord.gg/q2V7V5RxxD">Join our server</a> <span>Free to play. Adding it needs the Manage Server permission. Our own server has a town to try, help and news.</span></p>
+   ```
+
+   The button's address, without the HTML escapes, is `https://discord.com/oauth2/authorize?client_id=1583968682533453938&integration_type=0&scope=bot+applications.commands&permissions=35840`.
+2. In `help.html`, under "Start playing", remove the last sentence of the "Add the bot" step, the one that starts "Until the open playtest starts".
+3. In `check/pages.test.mjs`, remove the tests under "while the bot is closed to new servers", which fail once the button is back.
+4. In this file, put the link to add the bot back in the `index.html` row under "Pages", and remove this section.
 
 ## Editing the pages
 

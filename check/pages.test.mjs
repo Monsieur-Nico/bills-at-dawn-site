@@ -300,3 +300,29 @@ describe("the landing page's game cards", () => {
     assert.match(read('style.css'), /\.screens a\s*\{[^}]*display:\s*block/);
   });
 });
+
+// Until the open playtest starts, the bot can't be added to new servers. The
+// README's "Reopening the bot" says what to change here when it can.
+describe('while the bot is closed to new servers', () => {
+  const SERVER_INVITE = 'https://discord.gg/q2V7V5RxxD';
+  const linksOf = (page) => openTags(parse(read(page)))
+    .filter(({ tag }) => tag === 'a')
+    .map(({ attributes }) => attributes);
+
+  it('no page links to adding the bot', () => {
+    for (const page of htmlFiles) {
+      const adding = linksOf(page).filter(({ href = '' }) => /oauth2\/authorize/i.test(href));
+      assert.deepEqual(adding, [], `${page} has no oauth2 authorize link`);
+    }
+  });
+
+  it("the landing page's one button joins the game's server", () => {
+    const buttons = linksOf('index.html').filter((link) => (link.class ?? '').split(/\s+/).includes('button'));
+    assert.deepEqual(buttons, [{ class: 'button', href: SERVER_INVITE }]);
+  });
+
+  it('the help page links to the server from the step about adding the bot', () => {
+    const step = read('help.html').split('\n').find((line) => line.includes('<strong>Add the bot.</strong>'));
+    assert.ok(step?.includes(`href="${SERVER_INVITE}"`), 'the step links to the server');
+  });
+});
