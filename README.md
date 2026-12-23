@@ -52,7 +52,23 @@ With [Node.js](https://nodejs.org/) installed, from the repository's folder (the
 node --test check/pages.test.mjs
 ```
 
-It checks that every page's link preview tags are all there and agree with the page, that the preview picture exists at the size stated, and that no page has a script, frame or form or loads a file from another host. It also checks that each game card on the landing page is a link to its own picture, with a name for screen readers and a focus outline. The same check runs on every pull request.
+It checks that every page's link preview tags are all there and agree with the page, that the preview picture exists at the size stated, and that no page has a script, frame or form or loads a file from another host. It also checks that each game card on the landing page is a link to its own picture, with a name for screen readers and a focus outline. The same check runs on every pull request. Some of its tests run it on made-up broken pages, to show that it catches them.
+
+### In Firefox and WebKit
+
+A second check opens the four pages in Firefox and WebKit with [Playwright](https://playwright.dev/), and reaches and opens each game card by keyboard and by tap. It is run by hand, not on pull requests, and the site does not ship Playwright: install it for the run (into `node_modules/`, which git ignores).
+
+```sh
+npm install --prefix . --no-save --no-package-lock playwright@1.66.1
+npx --prefix . playwright install firefox webkit
+node check/browsers.mjs
+```
+
+On Windows, the WebKit part fails: that build does not move keyboard focus to plain links. Run it on Linux there instead, for example with Docker and Playwright's own image:
+
+```sh
+docker run --rm --ipc=host -v "${PWD}:/site" -w /site mcr.microsoft.com/playwright:v1.66.1-noble sh -c "npm install --prefix . --no-save --no-package-lock playwright@1.66.1 && node check/browsers.mjs"
+```
 
 ## Editing the pages
 
