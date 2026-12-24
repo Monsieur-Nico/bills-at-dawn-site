@@ -27,7 +27,7 @@
   </header>
   <main id="content">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated December 23, 2026</p>
+    <p class="updated">Last updated December 24, 2026</p>
 
     <p>Bills at Dawn is a game played through a Discord bot, run by <a href="https://github.com/Monsieur-Nico">Monsieur-Nico</a> ("we"). This page says what the bot stores about you, why, and how to have it deleted. The short version: it keeps your Discord ID and your progress in the game, and nothing it doesn't need to run the game.</p>
 
@@ -64,7 +64,13 @@
     <h3>What it doesn't store</h3>
     <ul>
       <li>Messages, except one that someone reports to the developer from its menu: Discord sends the bot that message's text and files with the report. Otherwise the bot can't read messages in your server or your DMs.</li>
-      <li>In the Bills at Dawn Discord server only, Discord sends the Mayor of Dawn the messages posted there, so it can tell when the server has been bumped on Disboard and remind members later. It keeps none of them. This does not apply to the game's bot or to any other server.</li>
+      <li>In the game's own Discord server, the Mayor of Dawn reads messages for three things: to notice Disboard bumps, to answer questions about the game when you mention it or post in the help channel, and to spot the same message posted across several channels. It keeps no ordinary messages.
+        <ul>
+          <li>When code alone can't answer a question, its text is sent to Cloudflare Workers AI to word an answer from the game's own help texts; Cloudflare does not use it to train models.</li>
+          <li>A question made only of game words may be kept, without your name, so the same answer can be given again.</li>
+          <li>A post removed as spam is quoted to the staff in a private channel for up to 90 days.</li>
+        </ul>
+      </li>
       <li>Your username, nickname or avatar. Cards show them, but they are read from Discord as the card is made and not saved.</li>
       <li>Your email, IP address, location, contacts or payment details. Discord doesn't give them to the bot.</li>
     </ul>
