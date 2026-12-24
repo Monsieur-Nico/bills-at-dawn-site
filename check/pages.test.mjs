@@ -180,6 +180,13 @@ describe('the site header', () => {
     { href: 'privacy.html', words: 'Privacy' },
   ];
 
+  it('wraps onto a second line on a narrow screen, with no name or link broken in two', () => {
+    const css = read('style.css');
+    assert.match(css, /header\.site\s*\{[^}]*flex-wrap:\s*wrap/);
+    assert.match(css, /header\.site a\.home\s*\{[^}]*white-space:\s*nowrap/);
+    assert.match(css, /header\.site nav a\s*\{[^}]*white-space:\s*nowrap/);
+  });
+
   it('links to every page but the landing page', () => {
     assert.deepEqual(NAV.map(({ href }) => href).sort(), PAGES.filter((page) => page !== 'index.html').sort());
   });
