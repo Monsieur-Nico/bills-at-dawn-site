@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { extname } from 'node:path';
 import { firefox, webkit } from 'playwright';
 
-const PAGES = ['index.html', 'help.html', 'privacy.html', 'terms.html'];
+const PAGES = ['index.html', 'whats-new.html', 'help.html', 'privacy.html', 'terms.html'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp' };
 const root = new URL('../', import.meta.url);
 

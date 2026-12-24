@@ -30,12 +30,13 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-ra
 .skip:focus { left: 1rem; top: 1rem; background: var(--cream); color: var(--night); padding: 0.5rem 0.75rem; }
 
 header.site {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
   max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem;
 }
-header.site a.home { display: flex; align-items: center; gap: 0.6rem; color: var(--cream); text-decoration: none; font-weight: 700; }
+header.site a.home { display: flex; align-items: center; gap: 0.6rem; color: var(--cream); text-decoration: none; font-weight: 700; white-space: nowrap; }
 header.site a.home img { width: 2.25rem; border-radius: 0.5rem; }
-header.site nav { display: flex; gap: 1.25rem; font-size: 0.95rem; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.95rem; }
+header.site nav a { white-space: nowrap; }
 
 .hero { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
 .hero img { width: 100%; border-radius: 0.75rem; border: 3px solid #2b2230; }

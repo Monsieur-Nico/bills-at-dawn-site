@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 // The address GitHub Pages serves the site at. Change it here if the site moves.
 const SITE = 'https://monsieur-nico.github.io/bills-at-dawn-site/';
-const PAGES = ['index.html', 'help.html', 'privacy.html', 'terms.html'];
+const PAGES = ['index.html', 'whats-new.html', 'help.html', 'privacy.html', 'terms.html'];
 const PREVIEW_TAGS = [
   'og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image',
   'og:image:width', 'og:image:height', 'og:image:alt', 'twitter:card',
@@ -100,7 +100,7 @@ const loadedByStyle = (css) => [...css.matchAll(/url\(\s*["']?([^"')]+)|@import\
 
 const anotherHost = (address) => /^\s*(?:[a-z][a-z\d+.-]*:)?\/\//i.test(address);
 
-it('finds the four pages', () => {
+it('finds the five pages', () => {
   for (const page of PAGES) assert.ok(htmlFiles.includes(page), `${page} exists`);
 });
 
@@ -158,6 +158,74 @@ for (const page of htmlFiles) {
     for (const [name, check] of Object.entries(PAGE_CHECKS)) it(name, () => check(tokens));
   });
 }
+
+// The links in the site header, in order: where each goes, what it says and whether it marks the page being read.
+function navOf(tokens) {
+  const start = tokens.findIndex((token) => token.tag === 'nav' && !token.closing);
+  const end = tokens.findIndex((token) => token.tag === 'nav' && token.closing);
+  assert.ok(start >= 0 && end > start, 'the page has a <nav>');
+  const links = [];
+  for (const token of tokens.slice(start + 1, end)) {
+    if (token.tag === 'a' && !token.closing) links.push({ href: token.attributes.href, words: '', current: token.attributes['aria-current'] });
+    else if (token.text) links.at(-1).words += token.text;
+  }
+  return links;
+}
+
+describe('the site header', () => {
+  const NAV = [
+    { href: 'whats-new.html', words: 'What’s new' },
+    { href: 'help.html', words: 'Help' },
+    { href: 'terms.html', words: 'Terms' },
+    { href: 'privacy.html', words: 'Privacy' },
+  ];
+
+  it('wraps onto a second line on a narrow screen, with no name or link broken in two', () => {
+    const css = read('style.css');
+    assert.match(css, /header\.site\s*\{[^}]*flex-wrap:\s*wrap/);
+    assert.match(css, /header\.site a\.home\s*\{[^}]*white-space:\s*nowrap/);
+    assert.match(css, /header\.site nav a\s*\{[^}]*white-space:\s*nowrap/);
+  });
+
+  it('links to every page but the landing page', () => {
+    assert.deepEqual(NAV.map(({ href }) => href).sort(), PAGES.filter((page) => page !== 'index.html').sort());
+  });
+
+  for (const page of htmlFiles) {
+    it(`has the same links on ${page}, marking the page itself`, () => {
+      const links = navOf(parse(read(page)));
+      assert.deepEqual(links.map(({ href, words }) => ({ href, words })), NAV);
+      for (const { href, current } of links) assert.equal(current, href === page ? 'page' : undefined, `aria-current on ${href}`);
+    });
+  }
+});
+
+describe('the links between pages', () => {
+  for (const page of htmlFiles) {
+    it(`all lead to a file the site has, from ${page}`, () => {
+      const local = openTags(parse(read(page)))
+        .filter(({ tag, attributes }) => tag === 'a' && attributes.href !== undefined && !/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(attributes.href))
+        .map(({ attributes }) => attributes.href.split('#')[0]);
+      for (const href of local) {
+        const file = href === './' ? 'index.html' : href;
+        assert.ok(existsSync(new URL(file, root)), `${href} exists`);
+      }
+    });
+  }
+
+  it('reach every page from every footer', () => {
+    for (const page of htmlFiles) {
+      const tokens = parse(read(page));
+      const start = tokens.findIndex((token) => token.tag === 'footer' && !token.closing);
+      if (start < 0) continue;
+      const hrefs = openTags(tokens.slice(start)).filter(({ tag }) => tag === 'a').map(({ attributes }) => attributes.href);
+      for (const other of PAGES) {
+        if (other === page) continue;
+        assert.ok(hrefs.includes(other === 'index.html' ? './' : other), `${page}'s footer links to ${other}`);
+      }
+    }
+  });
+});
 
 it('loads nothing from another host in style.css', () => {
   assert.deepEqual(loadedByStyle(read('style.css')).filter(anotherHost), []);
