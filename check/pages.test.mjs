@@ -369,28 +369,30 @@ describe("the landing page's game cards", () => {
   });
 });
 
-// Until the open playtest starts, the bot can't be added to new servers. The
-// README's "Reopening the bot" says what to change here when it can.
-describe('while the bot is closed to new servers', () => {
-  const SERVER_INVITE = 'https://discord.gg/q2V7V5RxxD';
+// The link the game itself gives for adding the bot to a server.
+describe('adding the bot to a server', () => {
+  const ADD_LINK = 'https://discord.com/oauth2/authorize?client_id=1583968682533453938&integration_type=0&scope=bot+applications.commands&permissions=35840';
   const linksOf = (page) => openTags(parse(read(page)))
     .filter(({ tag }) => tag === 'a')
     .map(({ attributes }) => attributes);
 
-  it('no page links to adding the bot', () => {
+  it('every link to adding the bot is that one', () => {
     for (const page of htmlFiles) {
       const adding = linksOf(page).filter(({ href = '' }) => /oauth2\/authorize/i.test(href));
-      assert.deepEqual(adding, [], `${page} has no oauth2 authorize link`);
+      for (const { href } of adding) assert.equal(href, ADD_LINK, `${page} adds the bot with the game's link`);
     }
   });
 
-  it("the landing page's one button joins the game's server", () => {
+  it("the landing page's main button adds the bot, and a quiet one joins the game's server", () => {
     const buttons = linksOf('index.html').filter((link) => (link.class ?? '').split(/\s+/).includes('button'));
-    assert.deepEqual(buttons, [{ class: 'button', href: SERVER_INVITE }]);
+    assert.deepEqual(buttons, [
+      { class: 'button', href: ADD_LINK },
+      { class: 'button quiet', href: 'https://discord.gg/q2V7V5RxxD' },
+    ]);
   });
 
-  it('the help page links to the server from the step about adding the bot', () => {
+  it('the help page links to adding the bot from the step about it', () => {
     const step = read('help.html').split('\n').find((line) => line.includes('<strong>Add the bot.</strong>'));
-    assert.ok(step?.includes(`href="${SERVER_INVITE}"`), 'the step links to the server');
+    assert.ok(step?.includes(`href="${ADD_LINK.replaceAll('&', '&amp;')}"`), 'the step links to adding the bot');
   });
 });
