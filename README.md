@@ -55,7 +55,7 @@ With [Node.js](https://nodejs.org/) installed, from the repository's folder (the
 node --test check/pages.test.mjs
 ```
 
-It checks that every page's link preview tags are all there and agree with the page, that the preview picture exists at the size stated, and that no page has a script, frame or form or loads a file from another host. It checks that the site header has the same links on every page, and that every link between pages leads to a file the site has. It checks that every link to add the bot to a server is the game's own. It also checks that each game card on the landing page is a link to its own picture, with a name for screen readers and a focus outline. The same check runs on every pull request. Some of its tests run it on made-up broken pages, to show that it catches them.
+It checks that every page's link preview tags are all there and agree with the page, that the preview picture exists at the size stated, and that no page has a script, frame or form or loads a file from another host. It checks that the site header has the same links on every page, and that every link between pages leads to a file the site has. It checks that every link to add the bot to a server is the game's own. It checks that no page written here says an export or a deletion covers everything the bot stores, and that the Privacy Policy says when an unread note is deleted. It also checks that each game card on the landing page is a link to its own picture, with a name for screen readers and a focus outline. The same check runs on every pull request. Some of its tests run it on made-up broken pages, to show that it catches them.
 
 ### In Firefox and WebKit
 

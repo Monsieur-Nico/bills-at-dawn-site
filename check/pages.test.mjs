@@ -396,3 +396,19 @@ describe('adding the bot to a server', () => {
     assert.ok(step?.includes(`href="${ADD_LINK.replaceAll('&', '&amp;')}"`), 'the step links to adding the bot');
   });
 });
+
+// What's new is left out: the game writes it, and its older entries keep the words they were published with.
+describe('what the pages say about your data', () => {
+  const written = PAGES.filter((page) => page !== 'whats-new.html');
+
+  it('never says that an export or a deletion covers everything, since both leave some records out', () => {
+    for (const page of written) {
+      assert.doesNotMatch(read(page), /everything (?:that )?(?:the bot|the game|Bills at Dawn|we) (?:stores?|keeps?)/i, page);
+    }
+  });
+
+  it('says when a note nobody came back for is deleted', () => {
+    const notes = read('privacy.html').split('\n').find((line) => line.includes('Short notes for your next visit'));
+    assert.ok(notes?.includes("or after 90 days if you haven't come back to read it."), 'the row about notes has its limit');
+  });
+});
