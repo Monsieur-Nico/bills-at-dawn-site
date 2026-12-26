@@ -407,6 +407,10 @@ describe('what the pages say about your data', () => {
     }
   });
 
+  it("never says that a town's deletion leaves nothing that names the server", () => {
+    assert.doesNotMatch(read('privacy.html'), /everything that names the server/i);
+  });
+
   it('says when a note nobody came back for is deleted', () => {
     const notes = read('privacy.html').split('\n').find((line) => line.includes('Short notes for your next visit'));
     assert.ok(notes?.includes("or after 90 days if you haven't come back to read it."), 'the row about notes has its limit');
