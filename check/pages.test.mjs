@@ -397,6 +397,20 @@ describe('adding the bot to a server', () => {
   });
 });
 
+describe('the private way to reach us', () => {
+  for (const page of ['privacy.html', 'terms.html']) {
+    it(`is in ${page}'s Contact section: the game's server and /feedback`, () => {
+      const [, section = ''] = read(page).split('<h2 id="contact">');
+      const [contact] = section.split(/<h2|<\/main>/);
+      const tokens = parse(contact);
+      const hrefs = openTags(tokens).filter(({ tag }) => tag === 'a').map(({ attributes }) => attributes.href);
+      assert.ok(hrefs.includes('https://discord.gg/q2V7V5RxxD'), 'links to the server');
+      assert.match(contact, /<code>\/feedback<\/code>/);
+      assert.match(contact, /private thread that only you and the staff can see/);
+    });
+  }
+});
+
 // What's new is left out: the game writes it, and its older entries keep the words they were published with.
 describe('what the pages say about your data', () => {
   const written = PAGES.filter((page) => page !== 'whats-new.html');
